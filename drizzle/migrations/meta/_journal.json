@@ -316,6 +316,13 @@
       "when": 1795441525855,
       "tag": "0044_restrict_selected_league_and_lineup_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796930658741,
+      "tag": "0045_harden_manual_payments_and_guest_access",
+      "breakpoints": true
     }
   ]
 }
