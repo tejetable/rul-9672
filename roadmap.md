@@ -32,7 +32,7 @@
 - [x] Usar GOOGLE_API_KEY guardada por el usuario; el acceso OAuth queda sustituido por su última elección.
 - [x] Explicar cómo obtener y restringir la clave de Google Drive.
 - [x] Corregir desplazamientos al abrir menús y revisar ventanas en móvil y escritorio.
-- [x] Autorizar a diegoteje11@gmail.com como Directiva y verificar acceso.
+- [x] Autorizar a la persona de la directiva como Directiva y verificar acceso.
 
 - [x] Super admin único, permisos protegidos e historial; acceso por email sin contraseña.
 - [x] Gestión del equipo directivo, invitaciones y selector Directiva/Socia.
@@ -87,7 +87,7 @@
 - [x] Alta pública con Checkout: importe del servidor, duplicados bloqueados, webhook firmado e idempotente, reembolsos y errores registrados.
 - [x] Bienvenida pagada con carnet y contraseña inicial durante siete días; pago real de prueba → alta → contraseña → entrada comprobado.
 - [x] Resend conectado; avisos de alta, devolución y error con registro persistente y reintentos.
-- [ ] Enviar aviso a realunionlucensefs@gmail.com: Resend devuelve 403 porque onboarding solo entrega a diegoteje11@gmail.com; requiere dominio verificado y remitente de ese dominio.
+- [ ] Enviar aviso al email del club: Resend devuelve 403 porque onboarding solo entrega al email de la cuenta de Resend; requiere dominio verificado y remitente de ese dominio.
 - [x] Carnet físico pendiente, filtro, etiqueta PRUEBA y borrado protegido; entrega/deshacer comprobados con Super admin.
 - [x] Verificar tarjeta 4242, importe EUR, pago/ficha únicos tras dos reenvíos y cancelación sin soci@; 42 pruebas pasan. Ficha temporal retirada.
 - [ ] Activar confirmaciones en la web publicada: requiere publicar los cambios y cambiar la dirección de Stripe del preview a la web publicada.
