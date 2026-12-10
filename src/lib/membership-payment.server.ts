@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import {getRequest} from '@tanstack/react-start/server';
 import {supabaseAdmin} from '@/integrations/supabase/client.server';
 import {emailSchema,formatoImporte} from './email-validation';
 import {feeCents,verifiedPaidSession,escapeEmailHtml,accessWithinWeek,canSetPaymentPassword} from './membership-payment';
@@ -80,3 +81,7 @@ export async function processStripeEvent(event:Stripe.Event,origin:string){
   const done=await supabaseAdmin.from('stripe_eventos').update({estado:'procesado',procesado_at:new Date().toISOString(),error:null}).eq('event_id',event.id);check(done.error);
  }catch(error){const detail=safeFailure(error);await supabaseAdmin.from('stripe_eventos').update({estado:'error',error:detail}).eq('event_id',event.id);try{await sendClubEmail(`error-${event.id}`,'Revisar pago Stripe · Alta o aviso pendiente',`<p>El club debe revisar el evento ${escapeEmailHtml(event.id)}.</p><p>${escapeEmailHtml(detail)}</p><p>Stripe reintentará la entrega. No se ha dado de baja ninguna ficha.</p>`);}catch{/* Durable error and outbox remain visible to Super admin; Stripe retries. */}throw new Error('El evento está registrado y necesita reintento.');}
 }
+// Origen fiable para las URLs de vuelta de Stripe y de los emails. Vive aquí (solo servidor):
+// exportado desde un fichero .functions.ts arrastraba getRequest al bundle del navegador y rompía el build.
+const PUBLISHED_ORIGIN='https://rul-9672.lovable.app';
+export function trustedOrigin(){try{const u=new URL(getRequest().url);const h=u.hostname;const ok=(u.protocol==='https:'&&(h==='rul-9672.lovable.app'||h.endsWith('.lovable.app')||h==='rul-app.tejetable.workers.dev'||h.endsWith('-rul-app.tejetable.workers.dev')))||h==='localhost';return ok?u.origin:PUBLISHED_ORIGIN;}catch{return PUBLISHED_ORIGIN;}}
