@@ -26,6 +26,7 @@ export type Database = {
           url_twitch: string
           whatsapp_club: string
         }
+        ComputedFields: never
         Insert: {
           cuota_socio?: number | null
           email_avisos?: string
@@ -60,6 +61,7 @@ export type Database = {
           tipo: string
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           destinatarios?: string
           id?: string
@@ -86,6 +88,7 @@ export type Database = {
           socio_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aviso_id: string
           socio_id?: string | null
@@ -121,6 +124,7 @@ export type Database = {
           jornada: number
           posicion: number
         }
+        ComputedFields: never
         Insert: {
           actualizado_at?: string
           actualizado_por?: string | null
@@ -153,6 +157,7 @@ export type Database = {
           puntos: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           e?: number
           equipo: string
@@ -192,6 +197,7 @@ export type Database = {
           nombre: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -214,6 +220,7 @@ export type Database = {
           publicada: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           imagen_url?: string | null
           jugadores?: string[]
@@ -251,6 +258,7 @@ export type Database = {
           intentos: number
           provider_id: string | null
         }
+        ComputedFields: never
         Insert: {
           asunto: string
           clave: string
@@ -287,6 +295,7 @@ export type Database = {
           socio_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           estado?: string
@@ -326,6 +335,7 @@ export type Database = {
           partido_id: string
           rojas: number
         }
+        ComputedFields: never
         Insert: {
           amarillas?: number
           asistencias?: number
@@ -380,17 +390,18 @@ export type Database = {
       gallery_cache: {
         Row: {
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -405,6 +416,7 @@ export type Database = {
           id: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apodo: string
@@ -442,6 +454,7 @@ export type Database = {
           nombre: string
           temporada: string
         }
+        ComputedFields: never
         Insert: {
           club_id?: string
           corto: string
@@ -484,6 +497,7 @@ export type Database = {
           updated_at: string
           visitante: string
         }
+        ComputedFields: never
         Insert: {
           aplazado?: boolean
           club_id?: string
@@ -569,6 +583,7 @@ export type Database = {
           puntos: number
           temporada: string
         }
+        ComputedFields: never
         Insert: {
           club_id?: string
           created_at?: string
@@ -626,6 +641,7 @@ export type Database = {
           socio_id: string
           temporada: string
         }
+        ComputedFields: never
         Insert: {
           creado_at?: string
           detalle_metodo?: string | null
@@ -684,6 +700,7 @@ export type Database = {
           rival: string
           rival_corto: string | null
         }
+        ComputedFields: never
         Insert: {
           competicion?: string | null
           drive_folder_id?: string | null
@@ -699,7 +716,7 @@ export type Database = {
           jugado?: boolean
           lugar?: string
           pabellon?: string
-          resultado?: string | null
+          resultado?: never
           rival: string
           rival_corto?: string | null
         }
@@ -718,7 +735,7 @@ export type Database = {
           jugado?: boolean
           lugar?: string
           pabellon?: string
-          resultado?: string | null
+          resultado?: never
           rival?: string
           rival_corto?: string | null
         }
@@ -729,6 +746,7 @@ export type Database = {
           password_anterior: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           password_anterior: string
           user_id: string
@@ -767,6 +785,7 @@ export type Database = {
           telefono: string | null
           web: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           categoria?: string
@@ -813,6 +832,7 @@ export type Database = {
           user_id: string
           ventana: string
         }
+        ComputedFields: never
         Insert: {
           intentos?: number
           user_id: string
@@ -838,6 +858,7 @@ export type Database = {
           socio_id: string | null
           tiene_password: boolean
         }
+        ComputedFields: never
         Insert: {
           debe_cambiar_password?: boolean
           dispositivo_id?: string | null
@@ -889,6 +910,7 @@ export type Database = {
           motivo: string
           patrocinador_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accion: string
           actor_id?: string | null
@@ -940,6 +962,7 @@ export type Database = {
           token_invitacion: string
           ultima_apertura: string | null
         }
+        ComputedFields: never
         Insert: {
           cambio_dispositivo?: boolean
           carnet_fisico?: string
@@ -1001,6 +1024,7 @@ export type Database = {
           telefono: string
           temporada: string
         }
+        ComputedFields: never
         Insert: {
           consentimiento_at?: string
           creado_at?: string
@@ -1058,6 +1082,7 @@ export type Database = {
           temporada: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_nuevo?: boolean
           consentimiento_at?: string
@@ -1115,6 +1140,7 @@ export type Database = {
           socio_id: string | null
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           creado_at?: string
           error?: string | null
@@ -1150,6 +1176,7 @@ export type Database = {
           role: Database["public"]["Enums"]["club_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: Database["public"]["Enums"]["club_role"]
           user_id: string
@@ -1173,6 +1200,7 @@ export type Database = {
           socio_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           creado_at?: string
@@ -1221,6 +1249,7 @@ export type Database = {
           session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           patrocinador_prueba?: string | null
           role_id: string
@@ -1263,6 +1292,7 @@ export type Database = {
           tarifas: Json | null
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           activa?: boolean
           condiciones?: string
@@ -1314,10 +1344,11 @@ export type Database = {
           ventaja_id: string | null
           verificada: boolean
         }
+        ComputedFields: never
         Insert: {
           anulada?: boolean
           es_prueba?: boolean
-          fecha?: string | null
+          fecha?: never
           fecha_hora?: string
           id?: string
           origen: string
@@ -1333,7 +1364,7 @@ export type Database = {
         Update: {
           anulada?: boolean
           es_prueba?: boolean
-          fecha?: string | null
+          fecha?: never
           fecha_hora?: string
           id?: string
           origen?: string
@@ -1382,6 +1413,7 @@ export type Database = {
           url_twitch: string | null
           whatsapp_club: string | null
         }
+        ComputedFields: never
         Insert: {
           cuota_socio?: number | null
           id?: boolean | null
@@ -1413,6 +1445,7 @@ export type Database = {
           puntos: number | null
           racha: string[] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       maximos_goleadores: {
@@ -1423,6 +1456,7 @@ export type Database = {
           goles: number | null
           jugador_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1453,8 +1487,11 @@ export type Database = {
         Returns: undefined
       }
       borrar_visitas_prueba: { Args: { p_negocio: string }; Returns: undefined }
-      club_principal: { Args: never; Returns: string }
-      completar_cambio_password: { Args: never; Returns: undefined }
+      club_principal: { Args: Record<PropertyKey, never>; Returns: string }
+      completar_cambio_password: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       crear_negocio_email: {
         Args: {
           p_categoria: string
@@ -1511,7 +1548,7 @@ export type Database = {
         Args: { p_actor: string; p_nombre: string; p_socio: string }
         Returns: Json
       }
-      enlazar_roles_email: { Args: never; Returns: Json }
+      enlazar_roles_email: { Args: Record<PropertyKey, never>; Returns: Json }
       enlazar_socio: {
         Args: { p_dispositivo: string; p_token: string }
         Returns: string
@@ -1521,9 +1558,12 @@ export type Database = {
         Args: { p_entregado: boolean; p_socio: string }
         Returns: undefined
       }
-      estado_acceso_personal: { Args: never; Returns: Json }
-      estado_sesion_socia: { Args: never; Returns: string }
-      gestion_socios: { Args: never; Returns: Json }
+      estado_acceso_personal: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      estado_sesion_socia: { Args: Record<PropertyKey, never>; Returns: string }
+      gestion_socios: { Args: Record<PropertyKey, never>; Returns: Json }
       gestionar_rol_persona: {
         Args: {
           p_activo: boolean
@@ -1574,17 +1614,20 @@ export type Database = {
         Returns: boolean
       }
       identificar_socio: { Args: { p_numero: number }; Returns: Json }
-      is_directiva: { Args: never; Returns: boolean }
-      is_super_admin: { Args: never; Returns: boolean }
-      marcar_apertura: { Args: never; Returns: undefined }
-      mi_patrocinador: { Args: never; Returns: string }
-      mi_socio: { Args: never; Returns: string }
-      negocio_prueba_actual: { Args: never; Returns: string }
+      is_directiva: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      marcar_apertura: { Args: Record<PropertyKey, never>; Returns: undefined }
+      mi_patrocinador: { Args: Record<PropertyKey, never>; Returns: string }
+      mi_socio: { Args: Record<PropertyKey, never>; Returns: string }
+      negocio_prueba_actual: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       password_alta_stripe: {
         Args: { p_accion: string; p_session: string }
         Returns: string
       }
-      personas_club: { Args: never; Returns: Json }
+      personas_club: { Args: Record<PropertyKey, never>; Returns: Json }
       preparar_eliminar_socio: {
         Args: { p_nombre: string; p_socio: string }
         Returns: Json
@@ -1628,8 +1671,11 @@ export type Database = {
         Args: { p_id: string; p_motivo: string }
         Returns: undefined
       }
-      salir_negocio_prueba: { Args: never; Returns: undefined }
-      sesion_google: { Args: never; Returns: boolean }
+      salir_negocio_prueba: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      sesion_google: { Args: Record<PropertyKey, never>; Returns: boolean }
       solicitar_alta: {
         Args: {
           p_consentimiento: boolean
@@ -1670,7 +1716,7 @@ export type Database = {
         Args: { p_invitacion: string; p_user: string }
         Returns: undefined
       }
-      visit_names_today: { Args: never; Returns: Json }
+      visit_names_today: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       club_role: "socia" | "negocio" | "directiva" | "super_admin"
