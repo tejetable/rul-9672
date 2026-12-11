@@ -29,6 +29,9 @@ import { SociasPanel } from "@/components/SociasPanel";
 import { PatrocinadoresPanel } from "@/components/PatrocinadoresPanel";
 import { NegocioApp } from "@/components/NegocioApp";
 import { dataService, useClubData, runAction } from "@/lib/dataService";
+import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { startDemoSession } from "@/lib/demo.functions";
 
 
 export const Route = createFileRoute("/")({
@@ -97,8 +100,13 @@ function MarcaEscritorio() {
 }
 
 function UneteFamilia(){return <div className="text-center text-body-sm">¿Aún no eres soci@? <Button asChild variant="link" className="h-auto p-0 text-body-sm underline"><Link to={UNETE_DESTINO}>¡Únete a la familia!</Link></Button></div>;}
+function ProbarDemo(){
+ const abrir=useServerFn(startDemoSession);const [busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function entrar(){setBusy(true);setError('');try{const sesion=await abrir();const r=await supabase.auth.setSession(sesion);if(r.error)throw r.error;await dataService.init();}catch{setError('La demo no está disponible ahora mismo.');}finally{setBusy(false);}}
+ return <div className="text-center text-body-sm"><Button type="button" variant="link" disabled={busy} onClick={()=>void entrar()} className="h-auto p-0 text-body-sm underline">{busy?'Entrando en la demo…':'Probar la demo como soci@'}</Button>{error&&<p role="alert" className="mt-1 text-body-sm">{error}</p>}</div>;
+}
 function Bienvenida({onEnter}:{onEnter:()=>void}) {
- return <AccesoVisual><GoogleAcceso/><Button variant="outline" onClick={onEnter} className="access-button access-button-secondary">ENTRAR CON EMAIL</Button><UneteFamilia/><p className="access-season">Temporada {dataService.ajustes().temporada_actual}</p></AccesoVisual>;
+ return <AccesoVisual><GoogleAcceso/><Button variant="outline" onClick={onEnter} className="access-button access-button-secondary">ENTRAR CON EMAIL</Button><UneteFamilia/><ProbarDemo/><p className="access-season">Temporada {dataService.ajustes().temporada_actual}</p></AccesoVisual>;
 }
 
 function CarneMovido({ estado }: { estado: "movido" | "desactivada" }) {
