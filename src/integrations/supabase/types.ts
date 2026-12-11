@@ -1524,6 +1524,10 @@ export type Database = {
         Args: { datos: Json; pago: Json }
         Returns: string
       }
+      directiva_verificada: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       editar_socio_datos: {
         Args: {
           p_email: string

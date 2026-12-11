@@ -323,6 +323,13 @@
       "when": 1796930658741,
       "tag": "0045_harden_manual_payments_and_guest_access",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797018536048,
+      "tag": "0046_secure_socios_admin_access",
+      "breakpoints": true
     }
   ]
 }
