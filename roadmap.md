@@ -91,3 +91,5 @@
 - [x] Carnet físico pendiente, filtro, etiqueta PRUEBA y borrado protegido; entrega/deshacer comprobados con Super admin.
 - [x] Verificar tarjeta 4242, importe EUR, pago/ficha únicos tras dos reenvíos y cancelación sin soci@; 42 pruebas pasan. Ficha temporal retirada.
 - [ ] Activar confirmaciones en la web publicada: requiere publicar los cambios y cambiar la dirección de Stripe del preview a la web publicada.
+
+- [ ] Quitar el botón «Probar la demo como soci@» después de la presentación (espera aviso del usuario).
