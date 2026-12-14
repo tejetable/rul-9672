@@ -330,6 +330,13 @@
       "when": 1797018536048,
       "tag": "0046_secure_socios_admin_access",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797256835074,
+      "tag": "0047_active_members_only_and_member_lookup_hardening",
+      "breakpoints": true
     }
   ]
 }

@@ -1524,6 +1524,7 @@ export type Database = {
         Args: { datos: Json; pago: Json }
         Returns: string
       }
+      cuenta_club_activa: { Args: Record<PropertyKey, never>; Returns: boolean }
       directiva_verificada: {
         Args: Record<PropertyKey, never>
         Returns: boolean
